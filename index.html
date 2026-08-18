@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT D SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+        <script src="https://cloudflare.com"></script>
+</head>
+<body>
+        <!-- 90s Cyber Terminal System Boot Splash Screen Overlay -->
+    <div id="boot-overlay" class="boot-screen-overlay">
+        <div class="boot-terminal-box">
+            <div class="boot-header">// PROJECT D INITIALIZATION TERMINAL</div>
+            <div class="boot-terminal-body">
+                <p class="boot-text-line">LOADING FIRMWARE KERNEL v1.98... <span class="boot-status">[OK]</span></p>
+                <p class="boot-text-line">CONNECTING TO RACING DATABASE MODULES... <span class="boot-status">[OK]</span></p>
+                <p class="boot-text-line">FETCHING VEHICLE SPEC DATA: HONDA_CIVIC_COUPE... <span class="boot-status">[OK]</span></p>
+                <p class="boot-text-line blinking-text" style="color: #39ff14; margin-top: 15px;">▶ SECURITY CHALLENGE PASSED. ACCESS GRANTED.</p>
+                
+                <button class="boot-access-btn" onclick="initializeSystem()">INITIALIZE SYSTEM ACCESS</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="os-window">
+        <!-- Top Title Bar -->
+                   <header class="os-header">
+                <span class="os-title">PROJECT D SYSTEM // v1.98</span>
+                
+                <!-- Active Keyboard Command Input Box Terminal Line -->
+                <div class="terminal-input-wrapper">
+                    <span class="prompt-arrow">&gt;_</span>
+                    <input type="text" id="sys-cmd-input" placeholder="ENTER SYSTEM COMMAND (e.g. cd sound, vtec)..." onkeydown="executeConsoleCommand(event)">
+                </div>
+
+                <div class="header-controls">
+                    <span class="control-btn" onclick="switchTab('gallery')">ホーム (Home)</span>
+                    <span class="control-btn" onclick="history.back()">戻る (Back)</span>
+                </div>
+            </header>
+
+
+        <div class="os-body">
+            <!-- Left Sidebar Navigation Buttons -->
+            <nav class="os-sidebar">
+                <ul>
+                    <li class="nav-item active" onclick="switchTab('gallery')">Gallery</li>
+                    <li class="nav-item" onclick="switchTab('sound')">Sound</li>
+                    <li class="nav-item" onclick="switchTab('course')">Course</li>
+                    <li class="nav-item" onclick="switchTab('movie')">Movie</li>
+                    <li class="nav-item" onclick="switchTab('replay')">Replay</li>
+                    <li class="nav-item" onclick="switchTab('record')">Record</li>
+                </ul>
+            </nav>
+
+            <!-- Right Main Content Monitor Screen -->
+            <main class="os-content">
+                <div class="content-box">
+                    <div class="content-header" id="screen-header">WHAT'S NEW // VEHICLE LOGISTICS</div>
+                    <div class="content-body">
+                        
+                        <!-- TAB 1: GALLERY SCREEN (Active by Default) -->
+                        <div id="tab-gallery" class="tab-content active-screen">
+                                                  <!-- Dave's Split-View Profile Panel -->
+                        <div class="profile-section split-profile">
+                            
+                                                       <!-- Left Column: Statistics Log with Neon Chassis Activation -->
+                            <div class="profile-stats-col neon-chassis-card">
+                                <h3>DAVE // CLIENT</h3>
+                                <h4>1998 Honda Civic EX Coupe (EK)</h4>
+                                <p><strong>ENGINE:</strong> 1.6L D16Y8 VTEC Inline-4</p>
+                                <p><strong>POWER:</strong> 127 hp @ 6600 RPM</p>
+                                <p><strong>SETUP:</strong> Front-Wheel Drive (FF) / Street Tuned</p>
+                            </div>
+
+                            <!-- Right Column: Interactive Diagnostic Telemetry Terminal -->
+                            <div class="profile-visual-col">
+                                <div class="car-3d-frame no-margin">
+                                    <div class="telemetry-screen">
+                                        <div class="matrix-text-line blinking-text">⚡ SYSTEM ONLINE // MONITORS WORKING...</div>
+                                        <div class="matrix-text-line">VEHICLE LOG: HONDA_CIVIC_COUPE_6TH_GEN</div>
+                                        <div class="matrix-text-line">DRIVE PATTERN REGISTRY: FF TUNED</div>
+                                        <div class="matrix-text-line">CHASSIS PLATFORM STABILITY: 100%</div>
+                                        <div class="matrix-text-line">VTEC ENGAGEMENT SPEEDWAY: 5,600 RPM</div>
+                                        <div class="matrix-bar-chart"><div class="matrix-fill-bar"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                                
+                        </div>
+
+
+
+
+                            </div>
+
+                        
+                        <!-- TAB 2: SOUND SCREEN (Functional Eurobeat Audio Player) -->
+                        <div id="tab-sound" class="tab-content">
+                            <div class="audio-console">
+                                <h3>// SYSTEM AUDIO DECK</h3>
+                                
+                                <!-- Master Shuffle Machine Control Bar -->
+                                <div class="audio-track-item shuffle-deck">
+                                    <button class="audio-btn shuffle-btn" onclick="shuffleEurobeat()">🔀 SHUFFLE ALL MIXES</button>
+                                    <div class="fake-progress-bar"><div class="progress-fill" id="track-progress"></div></div>
+                                </div>
+
+                                <!-- Track Item 1 -->
+                                <div class="audio-track-item">
+                                    <div class="track-meta">
+                                        <span class="track-title" id="title-1">Dave Rodgers - "SPACE BOY"</span>
+                                        <button class="audio-btn" onclick="playTrack('https://soundhelix.com', this, 'title-1')">▶ PLAY TRACK</button>
+                                    </div>
+                                </div>
+
+                                <!-- Track Item 2 -->
+                                <div class="audio-track-item">
+                                    <div class="track-meta">
+                                        <span class="track-title" id="title-2">Max Coveri - "RUNNING IN THE 90S"</span>
+                                        <button class="audio-btn" onclick="playTrack('https://soundhelix.com', this, 'title-2')">▶ PLAY TRACK</button>
+                                    </div>
+                                </div>
+
+                                <!-- Track Item 3 -->
+                                <div class="audio-track-item">
+                                    <div class="track-meta">
+                                        <span class="track-title" id="title-3">Mega NRG Man - "BACK ON THE ROCKS"</span>
+                                        <button class="audio-btn" onclick="playTrack('https://soundhelix.com', this, 'title-3')">▶ PLAY TRACK</button>
+                                    </div>
+                                </div>
+
+                            </div> <!-- Closes audio-console -->
+                        </div> <!-- Closes tab-sound -->
+
+                                </div>
+                            </div>
+                        </div>
+
+                                                    <!-- TAB 3: COURSE SCREEN (The Mountain Passes) -->
+                        <div id="tab-course" class="tab-content">
+                            <div class="profile-section">
+                                <h3>MOUNT AKINA // HARUNA PASS</h3>
+                                <h4>Gunma Prefecture // Downhill Sector</h4>
+                                <p><strong>CHARACTERISTICS:</strong> Five consecutive hairpins, tight gutter-run lines, and narrow technical tarmac paths.</p>
+                                <p><strong>RECORD HOLDER:</strong> Fujiwara AE86 (Downhill Specialist)</p>
+                            </div>
+                            
+                            <div class="profile-section">
+                                <h3>MOUNT AKAGI // HOME SECTOR</h3>
+                                <h4>Gunma Prefecture // Full Course</h4>
+                                <p><strong>CHARACTERISTICS:</strong> Wide asphalt road with aggressive downhill speed traps, high-speed sweepers, and deceptive hairpins.</p>
+                                <p><strong>BASE TEAM:</strong> Akagi RedSuns / Project D Logistics</p>
+                            </div>
+                        </div>
+
+                        </div>
+
+                                               <!-- TAB 4: MOVIE SCREEN (Race Log Catalogs) -->
+                        <div id="tab-movie" class="tab-content">
+                            <div class="profile-section">
+                                <h3>// VIDEO REGISTRY INDEX</h3>
+                                <h4>Gunma Downhill Archive // Sector Clips</h4>
+                                
+                                <div class="audio-track-item" style="margin-bottom: 12px; background: #222;">
+                                    <div class="track-meta">
+                                        <span class="track-title" style="color: #39ff14;">📹 CLIP_01: AKINA_DOWNHILL_DRIFT_RUN.AVI</span>
+                                        <button class="audio-btn" style="background: #39ff14; color: #000; font-size: 0.75rem;">▶ STREAM LOG</button>
+                                    </div>
+                                </div>
+
+                                <div class="audio-track-item" style="background: #222;">
+                                    <div class="track-meta">
+                                        <span class="track-title" style="color: #39ff14;">📹 CLIP_02: REDSUNS_AKAGI_SPEEDWAY_TEST.AVI</span>
+                                        <button class="audio-btn" style="background: #39ff14; color: #000; font-size: 0.75rem;">▶ STREAM LOG</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                <!-- TAB 5: REPLAY SCREEN (Telemetry Flight Recorder Log) -->
+                        <div id="tab-replay" class="tab-content">
+                            <div class="profile-section">
+                                <h3>// SYSTEM REPLAY TELEMETRY LOG</h3>
+                                <h4>Gunma Sector 03 Run // Flight Data Recorder</h4>
+                                
+                                <div class="replay-console-box">
+                                    <div class="telemetry-readout-grid">
+                                        <div class="telemetry-item">
+                                            <span class="telemetry-label">THROTTLE PROFILE:</span>
+                                            <span class="telemetry-value" id="replay-throttle">100% WOT</span>
+                                        </div>
+                                        <div class="telemetry-item">
+                                            <span class="telemetry-label">BRAKE PRESSURE REGISTRY:</span>
+                                            <span class="telemetry-value" id="replay-brake">0.0 BAR</span>
+                                        </div>
+                                        <div class="telemetry-item">
+                                            <span class="telemetry-label">STEERING SLIP ANGLE:</span>
+                                            <span class="telemetry-value" id="replay-steering">+14.2° DRIFT</span>
+                                        </div>
+                                        <div class="telemetry-item">
+                                            <span class="telemetry-label">VTEC REGISTRY SIGNAL:</span>
+                                            <span class="telemetry-value blinking-text" id="replay-vtec" style="color: #39ff14;">ACTIVE</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Interactive Loading Action Anchor Button -->
+                                    <button class="audio-btn shuffle-btn" style="margin-top: 20px;" onclick="runTelemetryAnalysis(this)">📊 RUN REPLAY ANALYSIS</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 6: RECORD SCREEN (Stage Time Attack Leaderboards) -->
+                        <div id="tab-record" class="tab-content">
+                            <div class="profile-section">
+                                <h3>// TIME ATTACK REGISTRY RECORD</h3>
+                                <h4>Gunma Prefecture // Top Sector Standings</h4>
+                                
+                                <div class="leaderboard-table-container">
+                                    <table class="retro-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>COURSE REGS</th>
+                                                <th>DRIVER NODES</th>
+                                                <th>VEHICLE REGS</th>
+                                                <th>RECORD TIMERS</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="color: #39ff14; font-weight: bold;">AKINA DOWNHILL</td>
+                                                <td>F_TAKUMI</td>
+                                                <td>AE86 TRUENO</td>
+                                                <td style="color: #39ff14; font-weight: bold;">05:22.14</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="color: #cccccc;">AKAGI DOWNHILL</td>
+                                                <td>T_KEISUKE</td>
+                                                <td>RX-7 FD3S</td>
+                                                <td>05:31.89</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="color: #cccccc;">MYOGI UPHILL</td>
+                                                <td>N_TAKESHI</td>
+                                                <td>SKYLINE GT-R</td>
+                                                <td>05:44.32</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="color: #cccccc;">USUUI PASS OUT</td>
+                                                <td>M_MAKO</td>
+                                                <td>SILEIGHTY</td>
+                                                <td>05:41.05</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                     <!-- JavaScript Navigation, Audio, and Shuffle Engine Core -->
+    <script>
+        // --- 1. SYSTEM TERMINAL INITIALIZATION LOGIC ---
+        // This function handles dropping you right past the welcome gate overlay!
+        function initializeSystem() {
+            const overlay = document.getElementById('boot-overlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 400); // 400ms matching our CSS fade transition duration speed
+            }
+        }
+
+        // --- 2. TAB SWITCHING LOGIC ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active-screen');
+            });
+            
+            // Check if active target elements are generated before applying classes
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            
+            const targetScreen = document.getElementById(`tab-${tabId}`);
+            if (targetScreen) {
+                targetScreen.classList.add('active-screen');
+            }
+            const headerText = tabId.toUpperCase();
+            document.getElementById('screen-header').innerText = `DATA VIEW // ${headerText}`;
+        }
+
+        // --- 3. STREAMING AUDIO ENGINE WITH AUTO-SHUFFLE ---
+        let currentAudio = null;
+        let activeAudioBtn = null;
+        
+        const eurobeatPool = [
+            { url: 'https://soundhelix.com', name: 'Dave Rodgers - "SPACE BOY"' },
+            { url: 'https://soundhelix.com', name: 'Max Coveri - "RUNNING IN THE 90S"' },
+            { url: 'https://soundhelix.com', name: 'Mega NRG Man - "BACK ON THE ROCKS"' },
+            { url: 'https://soundhelix.com', name: 'Niko - "NIGHT OF FIRE"' },
+            { url: 'https://soundhelix.com', name: 'Dave - "VTEC KICK" (Mix)' }
+        ];
+
+        function playTrack(audioUrl, btnElement, titleId = null) {
+            if (currentAudio) {
+                currentAudio.pause();
+                document.querySelectorAll('.audio-btn').forEach(btn => {
+                    if (!btn.classList.contains('shuffle-btn')) btn.innerText = "▶ PLAY TRACK";
+                });
+                
+                if (currentAudio.src === audioUrl) {
+                    currentAudio = null;
+                    activeAudioBtn = null;
+                    return;
+                }
+            }
+
+            currentAudio = new Audio(audioUrl);
+            activeAudioBtn = btnElement;
+            currentAudio.play();
+            if (!btnElement.classList.contains('shuffle-btn')) {
+                btnElement.innerText = "■ STOP TRACK";
+            }
+
+            currentAudio.addEventListener('timeupdate', () => {
+                const progressFill = document.getElementById('track-progress');
+                if (progressFill && currentAudio.duration) {
+                    const percentage = (currentAudio.currentTime / currentAudio.duration) * 100;
+                    progressFill.style.width = `${percentage}%`;
+                }
+            });
+
+            currentAudio.addEventListener('ended', () => {
+                btnElement.innerText = "▶ PLAY TRACK";
+                const shuffleBtn = document.querySelector('.shuffle-btn');
+                if (shuffleBtn) shuffleBtn.innerText = "🔀 SHUFFLE ALL MIXES";
+                currentAudio = null;
+                activeAudioBtn = null;
+            });
+        }
+
+        function shuffleEurobeat() {
+            const randomIndex = Math.floor(Math.random() * eurobeatPool.length);
+            const randomTrack = eurobeatPool[randomIndex];
+            
+            const shuffleBtn = document.querySelector('.shuffle-btn');
+            if (shuffleBtn) {
+                shuffleBtn.innerText = `🎶 SHUFFLED: ${randomTrack.name}`;
+                playTrack(randomTrack.url, shuffleBtn);
+            }
+        }
+                // --- 4. INTERACTIVE REPLAY TELEMETRY SIMULATOR ---
+        function runTelemetryAnalysis(btnElement) {
+            if (btnElement.innerText.includes("ANALYSIS")) {
+                btnElement.innerText = "⚡ PARSING TELEMETRY FRAME DATA...";
+                btnElement.style.background = "#ffffff";
+                btnElement.style.color = "#000000";
+                
+                setTimeout(() => {
+                    document.getElementById('replay-throttle').innerText = "15% CORNERING";
+                    document.getElementById('replay-brake').innerText = "42.5 BAR TRAIL";
+                    document.getElementById('replay-steering').innerText = "-8.5° COUNTER";
+                    document.getElementById('replay-vtec').innerText = "INACTIVE";
+                    document.getElementById('replay-vtec').style.color = "#ff3333";
+                    
+                    btnElement.innerText = "✅ ANALYSIS MATRIX COMPLETELY COMPILED";
+                    btnElement.style.background = "#39ff14";
+                    btnElement.style.color = "#000000";
+                }, 1800);
+            }
+        }
+        // --- 5. INTERACTIVE TERMINAL KEYWORD COMMAND LINE ENGINE ---
+        function executeConsoleCommand(event) {
+            // Monitor for the "Enter" keyboard key strike action
+            if (event.key === "Enter") {
+                const inputElement = document.getElementById('sys-cmd-input');
+                if (!inputElement) return;
+
+                // Grab typing value, trim trailing spaces, and force to lower-case parameters
+                const cmdString = inputElement.value.trim().toLowerCase();
+                
+                // Route Command Matches
+                if (cmdString === "cd gallery" || cmdString === "cd home") {
+                    switchTab('gallery');
+                } else if (cmdString === "cd sound" || cmdString === "cd music") {
+                    switchTab('sound');
+                } else if (cmdString === "cd course" || cmdString === "cd track") {
+                    switchTab('course');
+                } else if (cmdString === "cd movie" || cmdString === "cd video") {
+                    switchTab('movie');
+                } else if (cmdString === "cd replay" || cmdString === "cd telemetry") {
+                    switchTab('replay');
+                } else if (cmdString === "cd record" || cmdString === "cd logs") {
+                    switchTab('record');
+                } else if (cmdString === "shuffle") {
+                    switchTab('sound');
+                    shuffleEurobeat();
+                } else if (cmdString === "vtec") {
+                    triggerVtecAlert();
+                } else {
+                    // Flash console placeholder alert if unknown command text string is executed
+                    inputElement.value = "";
+                    inputElement.placeholder = "❌ INVALID FILEPATH PATH COMMAND";
+                    setTimeout(() => { inputElement.placeholder = "ENTER SYSTEM COMMAND..."; }, 1500);
+                    return;
+                }
+
+                // Clear input field following successful navigation trigger run
+                inputElement.value = "";
+                inputElement.placeholder = "✅ OPERATION EXECUTED SUCCESS";
+                setTimeout(() => { inputElement.placeholder = "ENTER SYSTEM COMMAND..."; }, 1500);
+            }
+        }
+
+        // Emergency Hazard Overlay Engine Trigger
+        function triggerVtecAlert() {
+            // Remove existing alert container if it is already rendering on screen layout blocks
+            const oldAlert = document.getElementById('vtec-panic-node');
+            if (oldAlert) {
+                oldAlert.remove();
+                return;
+            }
+
+            const alertContainer = document.createElement('div');
+            alertContainer.id = 'vtec-panic-node';
+            alertContainer.className = 'vtec-alert-overlay';
+            alertContainer.innerHTML = `
+                <div class="vtec-alert-box">
+                    <div>⚠️ WARNING: D16Y8 CRITICAL SPEED RPM ⚠️</div>
+                    <div style="font-size: 0.9rem; margin-top: 10px; color: #fff;">VTEC VALVE CAMSHFT FLOW DISRUPTION // HIT ENTER TO CLEAR</div>
+                </div>
+            `;
+            document.body.appendChild(alertContainer);
+        }
+
+    </script>
+
+</body>
+</html>
+

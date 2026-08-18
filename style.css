@@ -1,0 +1,531 @@
+/* 1. Global Page Background Environment */
+body {
+    background-color: #101e42; /* Deep matte 90s terminal navy blue - way easier on the eyes! */
+    color: #000000;
+    font-family: 'MS Gothic', sans-serif, Arial;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    cursor: crosshair;
+    
+    /* Centering System rules */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+
+
+/* 2. Main Laptop Operating System Framework */
+.os-window {
+    width: 90vw; /* Changes frame size to allow your blue desktop screen background to peak out */
+    height: 85vh;
+    box-sizing: border-box;
+    background-color: #efefef;
+    border: 5px solid #222222;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.4); /* Vintage block shadow behind the application window */
+}
+
+/* 3. Top Dark Header Title Strip */
+.os-header {
+    background-color: #26262b;
+    color: #ffffff;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #222222;
+}
+
+.os-title {
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.os-controls span {
+    font-size: 0.8rem;
+    margin-left: 15px;
+    color: #cccccc;
+}
+
+/* Split Main Layout Frame */
+.os-body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 550px;
+}
+
+/* 4. Left Menu Selector Panel */
+.os-sidebar {
+    background-color: #e5e5e5;
+    border-right: 3px solid #222222;
+    padding: 20px 0;
+}
+
+.os-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-bottom: 1px dashed #bbbbbb;
+}
+
+/* Active Menu Style matching Ryosuke's highlighted selection */
+.nav-item.active, .nav-item:hover {
+    background-color: #cccccc;
+    border-left: 6px solid #222222;
+    padding-left: 19px;
+}
+
+/* 5. Right Desktop Grid View Canvas */
+.os-content {
+    background-color: #d8d8d8;
+    padding: 25px;
+}
+
+/* Inner White Main Monitor Box Frame */
+.content-box {
+    background-color: #ffffff;
+    border: 3px solid #222222;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Black Content Sub-Header bar */
+.content-header {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 8px 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.content-body {
+    padding: 25px;
+    overflow-y: auto; /* Adds a clean, working scrollbar if data gets too long */
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: left;
+    height: 100%; /* Keeps the content strictly bounded inside your monitor frame */
+    box-sizing: border-box;
+}
+
+
+/* 6. Mechanical Tuner Specs Info Layouts */
+.profile-section {
+    border: 2px solid #222222;
+    padding: 20px;
+    background-color: #fafafa;
+}
+
+.profile-section h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+    color: #000000;
+    border-bottom: 2px solid #222222;
+    padding-bottom: 5px;
+}
+
+.profile-section h4 {
+    margin: 0 0 15px 0;
+    font-size: 0.95rem;
+    color: #555555;
+}
+
+.profile-section p {
+    font-size: 0.85rem;
+    margin: 8px 0;
+}
+
+.car-animation {
+    width: 100%;
+    height: auto;
+    margin-top: 15px;
+    border: 1px solid #222222;
+}
+/* 8. Tab Screen Toggle Core Logic Styles */
+.tab-content {
+    display: none; /* Hide everything by default */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Force ONLY the active screen to show up, stretching across the panel */
+.tab-content.active-screen {
+    display: block !important;
+}
+
+/* 9. Text Panel Display Restorations */
+.profile-section, .audio-console {
+
+    border: 2px solid #222222;
+    padding: 20px;
+    background-color: #fafafa;
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    display: block !important; /* Forces the box to render */
+}
+
+.profile-section h3, .audio-console h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+    color: #000000;
+    border-bottom: 2px solid #222222;
+    padding-bottom: 5px;
+}
+
+.profile-section h4 {
+    margin: 0 0 15px 0;
+    font-size: 0.95rem;
+    color: #555555;
+}
+
+.profile-section p {
+    font-size: 0.85rem;
+    margin: 8px 0;
+    color: #000000;
+}
+
+.car-animation {
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    margin-top: 15px;
+    border: 1px solid #222222;
+    display: block;
+}
+/* 11. Car Animation Fallback Styling */
+.car-animation-fallback {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Keeps the entire spinning vehicle inside the borders without clipping */
+    background-color: #ffffff; /* Gives it a clean white garage background to blend with your card */
+    display: block;
+}
+/* 13. Retro Terminal Console Telemetry Block Styles */
+.telemetry-screen {
+    width: 100%;
+    height: 100%;
+    background-color: #050608; /* Dark tactical monitor screen cockpit color */
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.matrix-text-line {
+    font-family: 'MS Gothic', monospace, Arial;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #39ff14; /* Authentic neon matrix glow green */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.matrix-bar-chart {
+    width: 100%;
+    height: 8px;
+    border: 1px solid #39ff14;
+    background-color: #0b0c10;
+    margin-top: 5px;
+}
+
+.matrix-fill-bar {
+    width: 75%;
+    height: 100%;
+    background-color: #39ff14;
+    animation: pulse-bar 1.5s ease-in-out infinite alternate;
+}
+
+.blinking-text {
+    animation: flash-text 1s steps(2, start) infinite;
+}
+
+/* UI Blinking & Pulse Keyframe Animations */
+@keyframes flash-text { to { visibility: hidden; } }
+@keyframes pulse-bar { from { width: 40%; } to { width: 85%; } }
+
+/* 14. 90s Cyber Terminal Boot Splash Screen Presentation Layouts */
+.boot-screen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0b0c10; /* Solid dark oil-slick background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Forces it to sit strictly on top of your main laptop frame */
+    transition: opacity 0.4s ease; /* Smooth fade-out duration curve */
+}
+
+.boot-terminal-box {
+    width: 90%;
+    max-width: 550px;
+    background-color: #050608;
+    border: 3px solid #222222;
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.5);
+    font-family: 'MS Gothic', monospace, Arial;
+    box-sizing: border-box;
+}
+
+.boot-header {
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: bold;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    border-bottom: 3px solid #222222;
+    letter-spacing: 1px;
+}
+
+.boot-terminal-body {
+    padding: 25px;
+    text-align: left;
+}
+
+.boot-text-line {
+    font-size: 0.8rem;
+    color: #cccccc;
+    margin: 8px 0;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.boot-status {
+    color: #39ff14; /* Cyber matrix neon green status color ticker */
+    float: right;
+}
+
+.boot-access-btn {
+    width: 100%;
+    margin-top: 30px;
+    background-color: #39ff14; /* Glowing matrix neon green button */
+    color: #000000;
+    border: 3px solid #000000;
+    padding: 12px;
+    font-family: 'MS Gothic', sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 0px #222222;
+    cursor: pointer;
+}
+
+.boot-access-btn:active {
+    box-shadow: 1px 1px 0px #222222;
+    transform: translate(3px, 3px);
+}
+/* 15. Extended Audio Console Shuffle Controller UI */
+.shuffle-deck {
+    background-color: #111111 !important;
+    border: 2px dashed #39ff14 !important; /* Cyber neon dash indicator outline */
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 15px !important;
+    gap: 12px;
+}
+
+.shuffle-btn {
+    width: 100%;
+    background-color: #39ff14 !important; /* Glowing neon matrix theme highlight link color */
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    font-size: 0.85rem !important;
+    box-shadow: 4px 4px 0px #444444 !important;
+}
+
+.shuffle-btn:active {
+    box-shadow: 1px 1px 0px #444444 !important;
+    transform: translate(3px, 3px);
+}
+/* 16. Cyber Telemetry Glowing Card Modification Override */
+.neon-chassis-card {
+    border: 3px solid #39ff14 !important; /* Locks a neon-green line around your text */
+    background-color: #0d0f12 !important; /* Darkens the card interior to make text explode outward */
+    box-shadow: 
+        0 0 10px rgba(57, 255, 20, 0.4),
+        0 0 25px rgba(57, 255, 20, 0.2),
+        inset 0 0 15px rgba(57, 255, 20, 0.15) !important; /* Stacked box-shadow strings create the glowing halo aura */
+    animation: chassis-pulse 3s ease-in-out infinite alternate;
+}
+
+/* Forces Dave's headers inside the card to flash with an active indicator look */
+.neon-chassis-card h3 {
+    color: #39ff14 !important;
+    border-bottom: 2px solid #39ff14 !important;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+.neon-chassis-card h4 {
+    color: #ffffff !important; /* Turns the Civic model subtitle crisp white! */
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+
+.neon-chassis-card p {
+    color: #ffffff !important; /* Switches inner info text to crisp white for readability */
+}
+
+/* Keyframe logic to make the glow pulse softly and breathe over time */
+@keyframes chassis-pulse {
+    from {
+        box-shadow: 0 0 10px rgba(57, 255, 20, 0.3), 0 0 20px rgba(57, 255, 20, 0.1);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(57, 255, 20, 0.6), 0 0 40px rgba(57, 255, 20, 0.3);
+    }
+}
+/* Horizontal Split-Screen Core Logic Layout rules */
+.split-profile {
+    display: flex !important;
+    flex-direction: row !important; /* Spreads the cards horizontally side-by-side */
+    gap: 25px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.profile-stats-col {
+    flex: 1; /* Limits width so it doesn't take up the whole monitor space */
+    min-width: 260px;
+    padding: 15px; /* Gives your vehicle specifications room to breathe */
+    box-sizing: border-box;
+}
+
+.profile-visual-col {
+    flex: 1.3; /* Gives your terminal monitor panel slightly more width */
+    width: 100%;
+}
+/* 18. Replay Telemetry Console Interface Layout Styles Override */
+.replay-console-box {
+    background-color: #0d0f12 !important;
+    border: 2px solid #222222;
+    padding: 15px;
+    margin-top: 15px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.telemetry-readout-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* Forces 2 clean columns so things stay compact */
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.telemetry-item {
+    background-color: #050608 !important;
+    border-left: 4px solid #39ff14 !important; /* Matrix theme glowing left accent edge */
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.telemetry-label {
+    font-family: 'MS Gothic', monospace, Arial;
+    font-size: 0.65rem;
+    font-weight: bold;
+    color: #cccccc;
+    letter-spacing: 0.5px;
+}
+
+.telemetry-value {
+    font-family: 'MS Gothic', monospace, Arial;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+/* 19. Core Header Command Input Console Presentation Styles */
+.terminal-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #050608;
+    border: 1px solid #444444;
+    padding: 4px 10px;
+    border-radius: 2px;
+    width: 40%;
+    max-width: 350px;
+    box-sizing: border-box;
+    margin: 0 15px;
+}
+
+.prompt-arrow {
+    font-family: 'MS Gothic', monospace, Arial;
+    font-size: 0.75rem;
+    color: #39ff14; /* Cyber matrix neon green prompt pointer */
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+#sys-cmd-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #39ff14;
+    font-family: 'MS Gothic', monospace, Arial;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+#sys-cmd-input::placeholder {
+    color: #555555; /* Subtle placeholder text hint color */
+}
+
+/* 20. Hidden VTEC Emergency Overheat redline Alert Panel Elements */
+.vtec-alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 0, 0, 0.25); /* Emergency hazard hazard backdrop layer */
+    border: 15px solid #ff3333;
+    box-sizing: border-box;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'MS Gothic', sans-serif;
+    font-weight: bold;
+    pointer-events: none; /* Allows user actions to click clean through it */
+    animation: alert-flash 0.4s infinite alternate;
+}
+
+.vtec-alert-box {
+    background-color: #000000;
+    border: 4px solid #ff3333;
+    color: #ff3333;
+    padding: 30px 50px;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-align: center;
+    box-shadow: 0 0 30px #ff0000;
+}
+
+@keyframes alert-flash {
+    from { opacity: 0.3; } to { opacity: 1; }
+}
